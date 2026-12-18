@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا ريهام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #141118;
+            --surface: rgba(255, 255, 255, 0.045);
+            --border: rgba(255, 255, 255, 0.11);
+            --text: #f3eef5;
+            --muted: #b9afc2;
+            --accent: #e5989b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.9;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* لمسات غير مباشرة في الخلفية من غير تركيز */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ambient-sticker {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            opacity: 0.09;
+            filter: grayscale(25%) blur(0.3px);
+        }
+
+        .sticker-1 { top: 10%; left: 5%; transform: rotate(-10deg); }
+        .sticker-2 { top: 48%; right: 4%; transform: rotate(8deg); }
+        .sticker-3 { bottom: 12%; left: 7%; transform: rotate(6deg); }
+
+        .ambient-mini-video {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            opacity: 0.22;
+            border: 1px solid var(--border);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 44px 20px 88px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 24px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 36px 24px;
+        }
+
+        .hero-photo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(229, 152, 155, 0.45);
+            margin: 0 auto 16px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .counter {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .counter div {
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 6px;
+        }
+
+        .counter strong {
+            display: block;
+            font-size: 1.35rem;
+            color: var(--accent);
+        }
+
+        .counter span {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .letter {
+            font-family: 'Amiri', serif;
+            font-size: 1.32rem;
+            line-height: 2.05;
+            color: #f7f2f8;
+        }
+
+        .letter p + p {
+            margin-top: 16px;
+        }
+
+        .audio-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .audio-item {
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .audio-item label {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        audio {
+            width: 100%;
+            height: 38px;
+        }
+
+        .eyes-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-top: 12px;
+        }
+
+        .eyes-frame video {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .note {
+            margin-top: 10px;
+            font-size: 0.92rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .footer-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .footer-strip video {
+            width: 110px;
+            height: 72px;
+            border-radius: 12px;
+            object-fit: cover;
+            opacity: 0.7;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 540px) {
+            .counter { grid-template-columns: repeat(2, 1fr); }
+            .letter { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-layer" aria-hidden="true">
+        <img class="ambient-sticker sticker-1" src="IMG-20260911-WA0019_2.jpg" alt="">
+        <img class="ambient-sticker sticker-2" src="IMG-20260911-WA0017_2.jpg" alt="">
+        <img class="ambient-sticker sticker-3" src="IMG-20260911-WA0018(1)_2.jpg" alt="">
+    </div>
+
+    <video class="ambient-mini-video" src="VID-20260911-WA0020_2.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+
+    <main class="wrap">
+        <header class="card hero">
+            <img class="hero-photo" src="IMG-20261029-WA0165_2.jpg" alt="ريهام">
+            <h1>كل سنة وإنتي طيبة يا ريهام</h1>
+            <p class="sub">من 22 مارس 2026 — ماي نيغا</p>
+        </header>
+
+        <section class="card">
+            <p class="sub" style="text-align: center;">بقالنا مع بعض</p>
+            <div class="counter">
+                <div><strong id="days">0</strong><span>يوم</span></div>
+                <div><strong id="hours">0</strong><span>ساعة</span></div>
+                <div><strong id="minutes">0</strong><span>دقيقة</span></div>
+                <div><strong id="seconds">0</strong><span>ثانية</span></div>
+            </div>
+        </section>
+
+        <article class="card letter">
+            <p>كل يوم بيعدي معاكي بيبقى أحلى من اللي قبله، وكل عيد ميلاد وأنا جنبك. النهارده يوم مميز لأنه يوم ميلاد أغلى إنسانة في حياتي، يوم ما ربنا أنعم عليا بوجودك في الدنيا دي.</p>
+            <p>عايز أقولك حاجات كتير، بس الكلام قليل عليكي... إنتي مش بس حبيبتي، إنتي الفرحة اللي بشوفها، إنتي الأمان اللي بحس بيه، إنتي السبب اللي بيخليني أحب الحياة وأعيشها بجد.</p>
+            <p>كل لحظة معاكي محفورة في قلبي، وكل يوم بيعدي بيزيد حبي ليكي أكتر وأكتر.</p>
+            <p>النهارده في عيد ميلادك عايز أقولك حاجة... مش بس بحبك، لأ، أنا بموت فيكي. إنتي القمر اللي بينور سمايا، إنتي الحلم اللي بحلم بيه كل يوم، إنتي كل حاجة حلوة في حياتي.</p>
+            <p>يارب كل سنة وأنا جنبك، وكل أعياد ميلادك الجاية نعيشها مع بعض.</p>
+        </article>
+
+        <section class="card">
+            <p class="sub">اسمعيني</p>
+            <div class="audio-row">
+                <div class="audio-item">
+                    <label>فويسي ليكي</label>
+                    <audio controls preload="metadata">
+                        <source src="voice.opus" type="audio/ogg">
+                        <source src="voice.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+                <div class="audio-item">
+                    <label>صوت الفيديو (MOV_17950396544912434_2)</label>
+                    <audio controls preload="metadata">
+                        <source src="MOV_17950396544912434_2_audio.mp3" type="audio/mpeg">
+                        <source src="MOV_17950396544912434_2.mp4" type="video/mp4">
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <p class="sub">أقرب حاجة لقلبي</p>
+            <div class="eyes-frame">
+                <video id="eyes-clip" src="VID-20261218-WA0174.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <p class="note">عيونك كانت أقرب حاجة لقلبي.</p>
+        </section>
+
+        <footer class="card footer-strip">
+            <p class="sub">تصبح على خير يا أغلى حاجة.</p>
+            <video src="VID-20260911-WA0034_2.mp4" autoplay muted loop playsinline></video>
+        </footer>
+    </main>
+
+    <script>
+        const START_DATE = "2026-03-22T00:00:00";
+
+        function updateCounter() {
+            const diff = Math.max(0, Date.now() - new Date(START_DATE).getTime());
+            document.getElementById("days").textContent = Math.floor(diff / 86400000);
+            document.getElementById("hours").textContent = Math.floor((diff % 86400000) / 3600000);
+            document.getElementById("minutes").textContent = Math.floor((diff % 3600000) / 60000);
+            document.getElementById("seconds").textContent = Math.floor((diff % 60000) / 1000);
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        const eyesClip = document.getElementById("eyes-clip");
+        eyesClip.addEventListener("timeupdate", () => {
+            if (eyesClip.currentTime >= 5.5) {
+                eyesClip.currentTime = 0;
+            }
+        });
+    </script>
+</body>
+</html>
